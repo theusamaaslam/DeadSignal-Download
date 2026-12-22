@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dead Signal: a sniper story for Android</title>
+<meta name="description" content="A noir sniper story for Android. 20 jobs, four endings, plays offline. Free download.">
+<meta name="theme-color" content="#0b0e15">
+<meta property="og:title" content="Dead Signal">
+<meta property="og:description" content="They read her name on a dead frequency. A free noir sniper game for Android.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://theusamaaslam.github.io/DeadSignal-Download/">
+<meta property="og:image" content="https://theusamaaslam.github.io/DeadSignal-Download/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/Anton.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:Anton;src:url(fonts/Anton.ttf);font-display:swap}
+@font-face{font-family:Oswald;src:url(fonts/Oswald-Bold.ttf);font-weight:700;font-display:swap}
+:root{color-scheme:dark;--night:#0b0e15;--wall:#151a25;--bone:#efebe0;--mist:#aeb4c0;--red:#d9140e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--night);color:var(--bone);font:17px/1.6 system-ui,Roboto,"Segoe UI",sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--bone);outline-offset:3px}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance;text-transform:uppercase}
+h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:20px}
+h3{font:700 21px/1.25 Oswald,sans-serif;margin:0 0 6px}
+p{margin:0 0 16px;max-width:62ch}
+.pad{padding-inline:max(5vw,18px)}
+.in{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(48px,7vw,96px)}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:58px;padding:12px 28px;background:var(--red);color:#fff;font:700 21px/1.2 Oswald,sans-serif;text-decoration:none;border-radius:4px}
+.btn:hover{background:#b80f0a}
+.btn svg{flex:none}
+.hero{position:relative;min-height:min(100svh,900px);display:flex;flex-direction:column;background:#0b0e15 url(img/hero.jpg) 72% 60%/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0e15e0,#0b0e1500 62%),linear-gradient(0deg,#0b0e15,#0b0e1500 30%)}
+.hero>*{position:relative}
+nav{display:flex;gap:26px;padding-block:20px;font:700 17px Oswald,sans-serif}
+nav a{text-decoration:none;padding-block:10px}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.lead{margin-block:auto;padding-block:32px 72px;width:100%}
+.lead h1{font-size:clamp(68px,12vw,150px)}
+.wave{display:block;width:min(560px,100%);height:44px;margin:4px 0 20px}
+.lead p{font-size:clamp(18px,2vw,21px);max-width:34ch}
+.fact{color:var(--mist);font-size:15px!important;margin:16px 0 0;max-width:none!important}
+.two{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(28px,5vw,72px);align-items:center}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(20px,3vw,36px)}
+figure{margin:0}figure img{width:100%;aspect-ratio:1000/462;object-fit:cover}
+figcaption{padding-top:12px;color:var(--mist)}figcaption b{display:block;color:var(--bone);font:700 21px/1.3 Oswald,sans-serif}
+.wide{grid-column:1/-1}
+.wall{background:var(--wall)}
+.list{display:grid;grid-template-columns:repeat(3,1fr);gap:32px clamp(24px,4vw,56px);margin-top:12px}
+.list p{color:var(--mist);margin:0}
+.red{background:var(--red);color:#fff}
+.red .btn{background:#0b0e15}.red .btn:hover{background:#222838}
+ol{margin:0;padding-left:1.3em}ol li{padding:0 0 14px 6px}ol li::marker{font:700 20px Oswald,sans-serif}
+.req{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:0}
+.req dt{color:var(--mist);font-size:15px}.req dd{margin:0;font:700 23px/1.3 Oswald,sans-serif}
+footer{color:var(--mist);font-size:15px;padding-block:36px}footer p{max-width:80ch}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--bone)}
+code{overflow-wrap:anywhere;font-size:13px}
+@media(max-width:800px){
+.hero{background-image:url(img/hero-tall.jpg);background-position:50% 100%;min-height:max(100svh,680px)}
+.hero::before{background:linear-gradient(180deg,#0b0e15cc,#0b0e1522 55%,#0b0e15)}
+.lead{margin-block:0;flex:1;display:flex;flex-direction:column;align-items:flex-start;padding-block:12px 28px}
+.lead .btn{margin-top:auto;width:100%;justify-content:center}
+.two,.shots,.list{grid-template-columns:1fr}.req{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero pad">
+  <nav class="in" style="width:100%"><a href="#story">Story</a><a href="#game">Game</a><a href="#install">Install</a></nav>
+  <div class="lead in">
+    <h1>Dead Signal</h1>
+    <svg class="wave" viewBox="0 0 560 44" fill="none" stroke="#ed1f18" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M0 22H150l10-6 9 12 8-20 10 32 9-34 11 40 9-30 10 18 9-10 8 5 12-7H560"/></svg>
+    <p>Wren was declared dead three years ago. Now a voice on a numbers station reads her a name every night.</p>
+    <a class="btn" href="https://github.com/theusamaaslam/DeadSignal-Download/releases/latest/download/DeadSignal.apk"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M11 2v12M5.5 9 11 14.500 16.500 9M2 20h18"/></svg>Download for Android</a>
+    <p class="fact">Free. 195 MB. Android 8 or newer.</p>
+  </div>
+</header>
+<main>
+<section class="band pad" id="story"><div class="in two">
+  <div>
+    <h2>A name, a rooftop, and a reason to doubt both</h2>
+    <p>You are a military sniper, listed as killed in the collapse of Relay 9. Someone knows you walked out, and they have started sending you work.</p>
+    <p>The story runs through comic panels before each job and radio talk while you hold the scope. Two choices matter, one changes the jobs that follow, and there are four ways it can end.</p>
+  </div>
+  <img src="img/wren_moth.jpg" width="1200" height="675" loading="lazy" alt="Moth and Wren behind a radio set in a brick loft at night, the city lit up through the window">
+</div></section>
+
+<section class="band pad wall" id="game"><div class="in">
+  <h2>Every job goes wrong in its own way</h2>
+  <p>Listen first. Black out the building, stop the getaway car, cover someone on foot. Then the shooting starts, and it comes both ways.</p>
+  <div class="shots" style="margin-top:32px">
+    <figure class="wide"><img src="img/street.jpg" width="1200" height="555" loading="lazy" style="aspect-ratio:1200/555" alt="Rifle view of a brick apartment block at dusk, a man on the phone in a lit window"><figcaption><b>Wait for the right word</b>Scope in and listen until you are sure who you are looking at.</figcaption></figure>
+    <figure><img src="img/hotel.jpg" width="1000" height="462" loading="lazy" alt="The Hotel Meridian at night with dozens of lit rooms"><figcaption><b>Hotel Meridian</b>Dozens of lit rooms. One of them is his.</figcaption></figure>
+    <figure><img src="img/station.jpg" width="1000" height="462" loading="lazy" alt="Harrow Central railway station with trains and people on the platform"><figcaption><b>Harrow Central</b>A passing train is loud enough to hide a rifle.</figcaption></figure>
+    <figure><img src="img/relay.jpg" width="1000" height="462" loading="lazy" alt="A snowbound relay station across a pine forest"><figcaption><b>Relay 9</b>Over 300 metres, with wind and falling snow.</figcaption></figure>
+    <figure><img src="img/pistol.jpg" width="1000" height="462" loading="lazy" alt="A pistol fight in a warehouse full of crates"><figcaption><b>Close quarters</b>Three jobs leave the rifle behind.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band pad"><div class="in">
+  <h2>What you get</h2>
+  <div class="list">
+    <div><h3>20 story jobs</h3><p>17 with the rifle across eight locations, 3 with a pistol.</p></div>
+    <div><h3>6 rifles</h3><p>Four fittings each: bullet drop, range, heat scope and armour-piercing all matter.</p></div>
+    <div><h3>Endless contracts</h3><p>New targets whenever you want them, plus one daily contract.</p></div>
+    <div><h3>Three side games</h3><p>The shooting range, code breaking and safe cracking.</p></div>
+    <div><h3>Fair failures</h3><p>The game shows who noticed you and why. Retry at once from the last order.</p></div>
+    <div><h3>No interruptions</h3><p>No ads, no purchases, no energy timer. It plays offline.</p></div>
+  </div>
+</div></section>
+
+<section class="band pad red" id="install"><div class="in two">
+  <div>
+    <h2>Install it on your phone</h2>
+    <p>Dead Signal is not on Google Play, so Android asks a couple of extra questions the first time.</p>
+    <a class="btn" href="https://github.com/theusamaaslam/DeadSignal-Download/releases/latest/download/DeadSignal.apk">Download for Android</a>
+  </div>
+  <ol>
+    <li>Tap the download button and wait for the 195 MB file. Wi-Fi is best.</li>
+    <li>Open <b>DeadSignal.apk</b> from the notification or your Downloads folder.</li>
+    <li>If Android asks, allow your browser or file app to install apps, then go back.</li>
+    <li>Tap <b>Install</b>. Google Play Protect may say it does not know this app and offer to scan it.</li>
+    <li>Open Dead Signal and hold the phone sideways.</li>
+  </ol>
+</div></section>
+
+<section class="band pad wall"><div class="in">
+  <h2>Before you download</h2>
+  <dl class="req">
+    <div><dt>System</dt><dd>Android 8 or newer</dd></div>
+    <div><dt>Processor</dt><dd>64-bit ARM</dd></div>
+    <div><dt>Download</dt><dd>195 MB</dd></div>
+    <div><dt>Content</dt><dd>Shooting and blood</dd></div>
+  </dl>
+  <p style="margin-top:28px">Made for older teens and adults. Red blood can be turned off in Settings. There is no iPhone version.</p>
+  <p>This is an early release and has not been tried on many phones yet. If something breaks, <a href="https://github.com/theusamaaslam/DeadSignal-Download/issues">report it here</a> with your phone model.</p>
+</div></section>
+</main>
+<footer class="pad"><div class="in">
+  <p>Dead Signal 1.0.0. People, places and events are fictional. Includes free art from Microsoft Rocketbox, Poly Haven, Mint and ambientCG: <a href="https://github.com/theusamaaslam/DeadSignal-Download/blob/main/CREDITS.md">full credits and licences</a>.</p>
+  <details><summary>Check your download (SHA-256)</summary><code>79903f372c660bd3631fc459e5669135d05ca39e542380bb243f9bfcc0d34da3</code></details>
+</div></footer>
+</body>
+</html>
